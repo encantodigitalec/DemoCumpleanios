@@ -1,0 +1,371 @@
+{
+  "createdAt": "2026-11-28",
+  "policy": "Birthday demo uses locally stored Pexels stock photos in the inner hero covers, galleries, and closings. Pexels pages mark these images free; Pexels states photos may be used commercially. Stock subjects are demonstrative and are not the fictional named invitees.",
+  "illustrations": [
+    {
+      "file": "assets/images/demos/hombre/hero.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "blue petroleum geometric editorial cake",
+      "format": "SVG vector",
+      "bytes": 1422
+    },
+    {
+      "file": "assets/images/demos/hombre/gallery-01.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "blue petroleum geometric dessert table",
+      "format": "SVG vector",
+      "bytes": 1412
+    },
+    {
+      "file": "assets/images/demos/hombre/gallery-02.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "blue petroleum geometric celebration lights",
+      "format": "SVG vector",
+      "bytes": 1253
+    },
+    {
+      "file": "assets/images/demos/mujer/hero.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "terracotta floral editorial cake",
+      "format": "SVG vector",
+      "bytes": 1576
+    },
+    {
+      "file": "assets/images/demos/mujer/gallery-01.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "terracotta floral dessert table",
+      "format": "SVG vector",
+      "bytes": 1566
+    },
+    {
+      "file": "assets/images/demos/mujer/gallery-02.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "terracotta floral celebration lights",
+      "format": "SVG vector",
+      "bytes": 1407
+    },
+    {
+      "file": "assets/images/demos/nino/hero.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "blue and yellow child-friendly balloons and cake; no depicted child",
+      "format": "SVG vector",
+      "bytes": 1596
+    },
+    {
+      "file": "assets/images/demos/nino/gallery-01.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "blue and yellow party dessert table",
+      "format": "SVG vector",
+      "bytes": 1586
+    },
+    {
+      "file": "assets/images/demos/nino/gallery-02.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "blue and yellow balloons and celebration lights",
+      "format": "SVG vector",
+      "bytes": 1427
+    },
+    {
+      "file": "assets/images/demos/nina/hero.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "coral and lavender stars with cake; no depicted child",
+      "format": "SVG vector",
+      "bytes": 1497
+    },
+    {
+      "file": "assets/images/demos/nina/gallery-01.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "coral and lavender dessert table",
+      "format": "SVG vector",
+      "bytes": 1487
+    },
+    {
+      "file": "assets/images/demos/nina/gallery-02.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "coral and lavender star celebration lights",
+      "format": "SVG vector",
+      "bytes": 1328
+    },
+    {
+      "file": "assets/images/demos/15anos/hero.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "rose pink and champagne premium cake and sparkles",
+      "format": "SVG vector",
+      "bytes": 1474
+    },
+    {
+      "file": "assets/images/demos/15anos/gallery-01.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "rose pink and champagne dessert table",
+      "format": "SVG vector",
+      "bytes": 1464
+    },
+    {
+      "file": "assets/images/demos/15anos/gallery-02.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "rose pink and champagne celebration lights",
+      "format": "SVG vector",
+      "bytes": 1305
+    },
+    {
+      "file": "assets/images/demos/neutro/hero.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "turquoise and gold contemporary cake",
+      "format": "SVG vector",
+      "bytes": 1636
+    },
+    {
+      "file": "assets/images/demos/neutro/gallery-01.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "turquoise and gold dessert table",
+      "format": "SVG vector",
+      "bytes": 1626
+    },
+    {
+      "file": "assets/images/demos/neutro/gallery-02.svg",
+      "origin": "Original SVG artwork authored for this project",
+      "license": "Project original; no third-party asset",
+      "theme": "turquoise and gold celebration lights",
+      "format": "SVG vector",
+      "bytes": 1467
+    }
+  ],
+  "audio": {
+    "file": "assets/audio/cancion.mp3",
+    "origin": "Existing project song reused on user request",
+    "license": "Existing project asset; distribution rights not independently verified",
+    "format": "MP3",
+    "bytes": 4748571
+  },
+  "branding": {
+    "file": "assets/images/logoencanto.png",
+    "origin": "Existing template branding retained without alteration",
+    "license": "Existing project asset; retain its original project permissions"
+  },
+  "excludedInheritedAssets": [
+    {
+      "file": "assets/icons/anillos.png",
+      "status": "Inherited from wedding template; unreferenced by birthday code"
+    },
+    {
+      "file": "assets/images/final.webp",
+      "status": "Inherited from wedding template; unreferenced by birthday code"
+    },
+    {
+      "file": "assets/images/nuestrahistoria.webp",
+      "status": "Inherited from wedding template; unreferenced by birthday code"
+    },
+    {
+      "file": "assets/images/undiapararecordar.webp",
+      "status": "Inherited from wedding template; unreferenced by birthday code"
+    }
+  ],
+  "unusedGeneratedAudio": {
+    "file": "assets/audio/cumpleanos-original.wav",
+    "origin": "Original procedural melody created for this project",
+    "license": "Project original",
+    "format": "WAV PCM, stereo, 22050 Hz",
+    "durationSeconds": 12,
+    "bytes": 1058444
+  },
+  "stockPhotos": [
+    {
+      "file": "assets/images/demos/hombre/gallery-01.webp",
+      "source": "https://www.pexels.com/photo/young-man-celebrating-birthday-with-cake-and-candle-30843843/",
+      "author": "BULE",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "Resized to 1200px width; WebP quality 78; no crop",
+      "description": "Young man celebrating with a cake and candle",
+      "bytes": 71882
+    },
+    {
+      "file": "assets/images/demos/hombre/gallery-02.webp",
+      "source": "https://www.pexels.com/photo/a-group-of-people-celebrating-a-birthday-party-23495693/",
+      "author": "Vitaly Gariev",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "1200x900 crop; WebP quality 78",
+      "description": "Friends surprise a man with a birthday cake",
+      "bytes": 77340
+    },
+    {
+      "file": "assets/images/demos/mujer/gallery-01.webp",
+      "source": "https://www.pexels.com/photo/woman-celebrating-birthday-at-indoor-party-35321792/",
+      "author": "Cesar Oneill",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "1200x900 crop; WebP quality 78",
+      "description": "Woman celebrates her birthday indoors with cake and friends",
+      "bytes": 70930
+    },
+    {
+      "file": "assets/images/demos/mujer/gallery-02.webp",
+      "source": "https://www.pexels.com/photo/smiling-woman-celebrating-birthday-indoors-36211802/",
+      "author": "Rizky Sabriansyah",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "1200x900 crop; WebP quality 78",
+      "description": "Woman holds a cake with a candle at her birthday",
+      "bytes": 34082
+    },
+    {
+      "file": "assets/images/demos/nino/gallery-01.webp",
+      "source": "https://www.pexels.com/photo/birthday-cake-with-candles-15781307/",
+      "author": "Alina Komarevska",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "1200x900 crop; WebP quality 78",
+      "description": "Hands place candles on a birthday cake",
+      "bytes": 38426
+    },
+    {
+      "file": "assets/images/demos/nino/gallery-02.webp",
+      "source": "https://www.pexels.com/photo/a-birthday-cake-on-the-table-7180252/",
+      "author": "Pavel Danilyuk",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "1200x900 crop; WebP quality 78",
+      "description": "Birthday cake with decorations and party hats",
+      "bytes": 31144
+    },
+    {
+      "file": "assets/images/demos/nina/gallery-01.webp",
+      "source": "https://www.pexels.com/photo/table-for-a-birthday-party-7180730/",
+      "author": "Pavel Danilyuk",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "1200x900 crop; WebP quality 78",
+      "description": "Pink cake on a decorated birthday table",
+      "bytes": 46342
+    },
+    {
+      "file": "assets/images/demos/nina/gallery-02.webp",
+      "source": "https://www.pexels.com/photo/flowers-decoration-and-sweet-cakes-on-table-20016153/",
+      "author": "Vidal Balielo Jr.",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "1200x900 crop; WebP quality 78",
+      "description": "Floral dessert table with pink sweets",
+      "bytes": 99346
+    },
+    {
+      "file": "assets/images/demos/15anos/gallery-01.webp",
+      "source": "https://www.pexels.com/photo/young-girl-in-elegant-quinceanera-dress-outdoors-37768514/",
+      "author": "jose jimenez",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "1200x900 crop; WebP quality 78",
+      "description": "Quinceanera in a pink dress with a bouquet",
+      "bytes": 119672
+    },
+    {
+      "file": "assets/images/demos/15anos/gallery-02.webp",
+      "source": "https://www.pexels.com/photo/quinceanera-in-pink-dress-at-botanical-garden-33951952/",
+      "author": "Alexander Camargo",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "1200x900 crop; WebP quality 78",
+      "description": "Young woman in a pink quinceanera dress in a garden",
+      "bytes": 258592
+    },
+    {
+      "file": "assets/images/demos/neutro/gallery-01.webp",
+      "source": "https://www.pexels.com/photo/joyful-birthday-celebration-with-party-hats-and-gifts-30692825/",
+      "author": "Jonathan Valdes",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "1200x900 crop; WebP quality 78",
+      "description": "Friends celebrate a birthday with cake and confetti",
+      "bytes": 77728
+    },
+    {
+      "file": "assets/images/demos/neutro/gallery-02.webp",
+      "source": "https://www.pexels.com/photo/elegant-birthday-celebration-party-setup-37572680/",
+      "author": "Luriko Yamaguchi",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "1200x900 crop; WebP quality 78",
+      "description": "Elegant birthday table with cake and balloons",
+      "bytes": 104072
+    },
+    {
+      "file": "assets/images/demos/neutro/hero-cover.jpg",
+      "source": "https://www.pexels.com/photo/elegant-celebration-cake-with-candles-and-ribbons-33243730/",
+      "author": "B??ra Yaman",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "Downloaded from Pexels CDN at 1600px; JPEG",
+      "description": "Pastel crema decorado con cintas y velas",
+      "bytes": 215121
+    },
+    {
+      "file": "assets/images/demos/hombre/hero-cover.jpg",
+      "source": "https://www.pexels.com/photo/colorful-birthday-cake-with-single-candle-27176371/",
+      "author": "Helena Lopes",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "Downloaded from Pexels CDN at 1600px; JPEG",
+      "description": "Pastel de cumplea?os azul y naranja con una vela",
+      "bytes": 109963
+    },
+    {
+      "file": "assets/images/demos/mujer/hero-cover.jpg",
+      "source": "https://www.pexels.com/photo/elegant-pink-celebration-cake-with-lit-candles-39917133/",
+      "author": "Aime Padgett",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "Downloaded from Pexels CDN at 1600px; JPEG",
+      "description": "Pastel rosa con flores y velas",
+      "bytes": 202834
+    },
+    {
+      "file": "assets/images/demos/nino/hero-cover.jpg",
+      "source": "https://www.pexels.com/photo/a-birthday-cake-with-candies-7600389/",
+      "author": "Thirdman",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "Downloaded from Pexels CDN at 1600px; JPEG",
+      "description": "Pastel de chocolate con dulces de colores",
+      "bytes": 188517
+    },
+    {
+      "file": "assets/images/demos/nina/hero-cover.jpg",
+      "source": "https://www.pexels.com/photo/pink-birthday-cake-18140854/",
+      "author": "Karina Kungla",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "Downloaded from Pexels CDN at 1600px; JPEG",
+      "description": "Pastel rosa decorado con flores en tonos pastel",
+      "bytes": 440721
+    },
+    {
+      "file": "assets/images/demos/15anos/hero-cover.jpg",
+      "source": "https://www.pexels.com/photo/15-birthday-cake-20016137/",
+      "author": "Vidal Balielo Jr.",
+      "license": "Pexels License; the Pexels page labels this photo Free",
+      "downloadedAt": "2026-11-28",
+      "modifications": "Downloaded from Pexels CDN at 1600px; JPEG",
+      "description": "Pastel rosa de varios niveles para quince a?os",
+      "bytes": 77907
+    }
+  ],
+  "usageNote": "Demo photographs show stock subjects and scenes, not the fictional people named in the presets. Replace them with the client-approved photos for a real invitation."
+}

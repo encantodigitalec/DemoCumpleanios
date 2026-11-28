@@ -1,0 +1,17 @@
+body {
+        		      min-height: 100vh;
+        		      background:
+		                radial-gradient(circle at top left, rgba(var(--color-secundario-rgb), 0.24), transparent 34%),
+		                radial-gradient(circle at bottom right, rgba(var(--color-acento-rgb), 0.24), transparent 36%),
+		                linear-gradient(145deg, var(--color-fondo), var(--color-fondo-2));
+        		      display: flex;
+        		      justify-content: center;
+        		      align-items: center;
+        		      font-family: var(--font-body, "Montserrat"), sans-serif;
+		              color: var(--color-texto);
+        		      padding: 16px;
+        		    }
+
+html {
+        		      scroll-behavior: auto;
+        		    }

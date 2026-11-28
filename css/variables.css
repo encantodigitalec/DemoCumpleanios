@@ -1,0 +1,91 @@
+:root {
+        		      /* =========================================================
+        		         PALETA DE COLORES PARAMETRIZABLE
+        		         Modifica estos valores para cambiar el estilo general.
+        		         Paleta actual: verde profundo, verde salvia, taupe,
+        		         crema y blanco, inspirada en invitaciones naturales.
+        		         ========================================================= */
+		              --color-fondo: #ece9df;
+			      --color-fondo-rgb: 236, 233, 223;
+		              --color-fondo-2: #d9d6cb;
+			      --color-fondo-2-rgb: 217, 214, 203;
+		              --color-principal: #185c28;
+			      --color-principal-rgb: 24, 92, 40;
+		              --color-secundario: #7f9b7f;
+			      --color-secundario-rgb: 127, 155, 127;
+		              --color-acento: #9a8e7f;
+			      --color-acento-rgb: 154, 142, 127;
+		              --color-texto: #2d2d2a;
+			      --color-texto-rgb: 45, 45, 42;
+		              --color-texto-suave: rgba(45, 45, 42, 0.72);
+		              --color-tarjeta: rgba(247, 245, 238, 0.78);
+		              --color-tarjeta-solida: #f7f5ee;
+			      --color-tarjeta-solida-rgb: 247, 245, 238;
+		              --color-blanco: #ffffff;
+		              --color-borde: rgba(75, 79, 62, 0.22);
+			      --color-borde-rgb: 75, 79, 62;
+		              --sombra: 0 24px 70px rgba(var(--color-texto-rgb), 0.16);
+		              --sombra-suave: 0 14px 34px rgba(var(--color-texto-rgb), 0.09);
+        		      --radio: 34px;
+        		
+        		      /* =========================================================
+        		         BOTÓN DEL SOBRE INICIAL
+        		         Solo afecta el botón que dice “Ver invitación”.
+        		         ========================================================= */
+		              --boton-sobre-fondo: #185c28;
+		              --boton-sobre-fondo-2: #7f9b7f;
+		              --boton-sobre-texto: #ffffff;
+			      --boton-sobre-sombra: 0 14px 26px rgba(var(--color-principal-rgb), 0.28);
+        		
+        		      /* =========================================================
+        		         BOTONES GENERALES
+        		         Afectan botones como “Confirmar por WhatsApp”.
+        		         ========================================================= */
+		              --boton-general-fondo: #185c28;
+		              --boton-general-fondo-2: #7f9b7f;
+			      --boton-general-hover: color-mix(in srgb, var(--color-principal) 82%, black);
+		              --boton-general-texto: #ffffff;
+			      --boton-general-sombra: 0 14px 28px rgba(var(--color-principal-rgb), 0.26);
+        		
+        		      /* =========================================================
+        		         BOTONES SECUNDARIOS
+        		         Afectan botones como “Ver ubicación”.
+        		         ========================================================= */
+		              --boton-secundario-fondo: rgba(255, 255, 255, 0.72);
+			      --boton-secundario-texto: var(--color-principal);
+			      --boton-secundario-borde: rgba(var(--color-principal-rgb), 0.24);
+        		
+        		      /* =========================================================
+        		         SOBRE INICIAL
+        		         Colores del sobre, carta, solapa y sello.
+        		         ========================================================= */
+        		      --sobre-carta: #fbfaf5;
+        		      --sobre-cuerpo: #f2efe6;
+        		      --sobre-cuerpo-oscuro: #d7d1c4;
+        		      --sobre-solapa: #d8d1c1;
+        		      --sobre-solapa-oscura: #a99b8c;
+        		      --sobre-sello: #9a8e7f;
+        		    }
+
+/* Tokens de sistema: los valores de color siguen conectados a config/theme.js. */
+:root {
+  --surface: var(--color-tarjeta-solida);
+  --surface-soft: var(--color-tarjeta);
+  --text-primary: var(--color-texto);
+  --text-secondary: var(--color-texto-suave);
+  --border-subtle: var(--color-borde);
+  --space-xs: 0.5rem;
+  --space-sm: 0.875rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --radius-soft: 1.25rem;
+  --radius-editorial: 0.5rem;
+  --shadow-card: 0 12px 30px rgba(var(--color-texto-rgb), 0.07);
+  --type-display: clamp(3.5rem, 14vw, 5.5rem);
+  --type-heading: clamp(2rem, 8vw, 2.75rem);
+  --type-section: clamp(2rem, 6vw, 2.5rem);
+  --type-body: clamp(1rem, 4vw, 1.125rem);
+  --type-small: 0.8125rem;
+}

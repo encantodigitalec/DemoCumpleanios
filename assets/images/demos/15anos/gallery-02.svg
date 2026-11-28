@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="820" viewBox="0 0 1100 820">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7F5F2"/><stop offset="1" stop-color="#EAD4DD" stop-opacity=".72"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".92"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1100" height="820" fill="url(#bg)"/><ellipse cx="550" cy="312" rx="605" ry="328" fill="url(#glow)"/>
+<g fill='none' stroke='#EAD4DD' stroke-width='8' stroke-linecap='round'><path d='M150 90v130m-65-65h130M690 560v115m-58-57h115M625 190v70m-35-35h70'/></g><circle cx='260' cy='640' r='13' fill='#EAD4DD'/><circle cx='560' cy='115' r='10' fill='#A84263' opacity='.55'/>
+<path d="M242 640 Q550 361 858 640" fill="none" stroke="#A84263" stroke-opacity=".18" stroke-width="5"/>
+<path d='M360 720c-130-86-165-221-64-318 73-70 82-169 12-235 174 52 234 187 159 306-62 98-62 171-27 247z' fill='#A84263' opacity='.88'/><path d='M444 720c-70-114-35-221 43-288 56-48 58-122 19-174 111 60 134 154 77 241-45 69-55 136-27 221z' fill='#EAD4DD'/><circle cx='457' cy='502' r='34' fill='#fff' opacity='.78'/><path d='M160 755h680' stroke='#A84263' stroke-width='10' stroke-linecap='round' opacity='.3'/>
+</svg>

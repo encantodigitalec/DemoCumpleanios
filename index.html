@@ -1,0 +1,391 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invitación de cumpleaños</title>
+    <link rel="icon" type="image/png" href="assets/images/logoencanto.png" />
+    <script>
+        document.documentElement.classList.add('opening-pending');
+        window.openingReadyFallback = window.setTimeout(() => {
+            document.documentElement.classList.remove('opening-pending');
+        }, 1400);
+    </script>
+    <script src="config/birthday.js"></script>
+    <script src="js/resolve-config.js"></script>
+    <style>
+        .opening-pending #openingScreen .opening-content { visibility: hidden; }
+        html.opening-pending,
+        html.opening-pending body { background: var(--color-fondo, #ece9df); }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/birthday.css" />
+</head>
+
+<body>
+    <main class="phone-frame">
+        <!-- AUDIO PARAMETRIZABLE DE LA INVITACIÓN -->
+        <audio id="birthdayAudio" preload="none" loop>
+            <source type="audio/wav">
+        </audio>
+
+        <!-- =========================================================
+         TEXTO PARAMETRIZABLE: pantalla inicial del sobre
+         ========================================================= -->
+        <section class="opening-screen" id="openingScreen">
+            <svg class="ambient-art" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <g class="motif motif-geometry"><path d="M4 142 38 110l30 32-30 32zM356 612l28-28 28 28-28 28z"/><circle cx="42" cy="246" r="4"/><circle cx="358" cy="478" r="5"/></g>
+                <g class="motif motif-florals"><path d="M20 178c40 0 53 30 62 58m-28-28c-20 0-28-12-25-24 16-1 26 8 25 24Zm11 15c1-17 13-24 25-20-1 16-10 24-25 20Zm277 388c-35-2-49-29-57-53m30 27c18 0 25 11 23 22-14 1-22-7-23-22Z"/><circle cx="57" cy="202" r="8"/><circle cx="333" cy="557" r="7"/></g>
+                <g class="motif motif-balloons"><path d="M41 167c-18 0-27-15-25-31 1-15 11-25 25-25s24 10 25 25c2 16-7 31-25 31Zm0 0 0 16m315 437c-16 0-24-14-22-28 1-14 10-23 22-23s21 9 22 23c2 14-6 28-22 28Zm0 0v15"/><path d="M356 115v12m-6-6h12M43 592v12m-6-6h12"/></g>
+                <g class="motif motif-stars"><path d="m44 124 5 14 14 5-14 5-5 14-5-14-14-5 14-5zm312 475 4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><circle cx="332" cy="180" r="3"/><circle cx="74" cy="600" r="3"/></g>
+                <g class="motif motif-sparkles"><path d="M43 115v41m-20-20h41m292 431v38m-19-19h38M329 180v20m-10-10h20"/><circle cx="45" cy="606" r="3"/></g>
+                <g class="motif motif-confetti"><circle cx="42" cy="130" r="5"/><circle cx="355" cy="598" r="5"/><path d="m34 176 10 2m298 402 11-3m-264 68 8 2m177-550 7-4"/></g>
+            </svg>
+            <div class="opening-content">
+                <div class="intro-content">
+                    <p class="opening-label">
+                        <span class="intro-title">¡Estás invitado!</span>
+                        <span class="intro-highlight">Alex, 25 años</span>
+                    </p>
+                </div>
+
+                <button class="envelope-button" id="openInvitation" type="button" aria-label="Ver invitación de cumpleaños">
+                    <span class="envelope-card" aria-hidden="true">
+                        <span class="envelope-letter">
+                            <span class="initials"></span>
+                            <span class="letter-subtitle">Mi cumpleaños</span>
+                        </span>
+
+                    <span class="envelope-body"></span>
+                    <span class="envelope-flap"></span>
+                    <span class="envelope-pocket"></span>
+                    <span class="envelope-text">Ver invitación</span>
+                    <span class="wax-seal">
+                        <svg class="seal-mark" viewBox="0 0 64 64" aria-hidden="true">
+                            <circle cx="32" cy="32" r="27" />
+                            <circle cx="32" cy="32" r="22" />
+                            <path d="M19 39c6-1 10-5 13-12 3 7 7 11 13 12M22 43h20" />
+                        </svg>
+                        <span class="seal-monogram" id="sealMonogram"></span>
+                    </span>
+                    </span>
+                </button>
+
+                <p class="opening-help">Una invitación especial te espera.</p>
+            </div>
+        </section>
+
+        <div class="invitation-wrapper" id="invitationWrapper" inert aria-hidden="true">
+			
+            <button class="music-button is-paused" id="musicButton" type="button" aria-label="Reproducir música">
+                <svg class="music-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18c0 1.4-1.3 2.5-3 2.5S3 19.4 3 18s1.3-2.5 3-2.5 3 1.1 3 2.5Zm11-2c0 1.4-1.3 2.5-3 2.5s-3-1.1-3-2.5 1.3-2.5 3-2.5 3 1.1 3 2.5Z" /></svg>
+                <span class="music-label music-label-full">Música para celebrar</span>
+                <span class="music-label music-label-short">Música</span>
+                <span class="music-state" aria-hidden="true">
+                    <svg class="play-icon" viewBox="0 0 16 16"><path d="M5 3.5 12 8l-7 4.5z" /></svg>
+                    <svg class="pause-icon" viewBox="0 0 16 16"><path d="M5 4v8M11 4v8" /></svg>
+                </span>
+            </button>
+
+            <section class="content">
+                <!-- TEXTO PARAMETRIZABLE: portada interna, nombres y mensaje principal -->
+                <section class="hero">
+                    <div class="hero-visual">
+                        <img class="hero-image" alt="Ilustración de una celebración" width="800" height="1000" fetchpriority="high" decoding="async">
+                    </div>
+                    <!-- TEXTO PARAMETRIZABLE: etiqueta principal -->
+                    <div class="badge">Celebremos juntos</div>
+                    <p class="small-title">Invitación de cumpleaños</p>
+                    <h1 tabindex="-1">
+            Alex Ejemplo
+          </h1>
+                    <p class="celebrant-age" id="celebrantAge"></p>
+                    <p class="event-title" id="eventTitle">Celebremos juntos</p>
+
+                    <svg class="hero-celebration-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5v10M32 49v10M5 32h10M49 32h10M13 13l7 7M44 44l7 7M51 13l-7 7M20 44l-7 7"/><circle cx="32" cy="32" r="12"/></svg>
+
+                    <!-- TEXTO PARAMETRIZABLE: fecha principal -->
+                    <section class="date-card" aria-label="Fecha de la celebración">
+                        <div class="date-row">Martes</div>
+                        <div class="date-main">24 Agosto del 2027</div>
+                    </section>
+                    <a class="scroll-cue" href="#invitationMessage">
+                        <span>Desliza para descubrir</span>
+                        <span aria-hidden="true">↓</span>
+                    </a>
+                </section>
+
+                <!-- Separador decorativo -->
+
+                <div class="section-divider" aria-hidden="true">
+                    <svg viewBox="0 0 260 60" xmlns="http://www.w3.org/2000/svg">
+                        <path class="divider-line" d="M25 35 C70 20, 95 42, 130 30 C165 18, 190 42, 235 35" />
+
+                        <circle class="divider-dot" cx="130" cy="30" r="4" />
+
+                        <circle class="divider-dot" cx="98" cy="28" r="2" />
+                        <circle class="divider-dot" cx="162" cy="32" r="2" />
+                        <path class="divider-spark" d="M114 20v12m-6-6h12M146 30v12m-6-6h12" />
+                    </svg>
+                </div>
+                <!-- Fin del separador -->
+
+                <!-- Mensaje de invitación parametrizable -->
+                <p class="quote" id="invitationMessage">
+                    “Quiero compartir este día especial contigo y crear nuevos recuerdos juntos.”
+                </p>
+
+                <!-- Mensaje personal parametrizable -->
+                <section class="section message-section" data-section="message">
+                    <h2 class="message-title">Una fecha para celebrar</h2>
+                    <p class="message-copy">Tu compañía hará que este día sea aún más especial.</p>
+                </section>
+
+                <!-- Separador decorativo -->
+
+                <div class="section-divider" aria-hidden="true">
+                    <svg viewBox="0 0 260 60" xmlns="http://www.w3.org/2000/svg">
+                        <path class="divider-line" d="M25 35 C70 20, 95 42, 130 30 C165 18, 190 42, 235 35" />
+
+                        <circle class="divider-dot" cx="130" cy="30" r="4" />
+
+                        <circle class="divider-dot" cx="98" cy="28" r="2" />
+                        <circle class="divider-dot" cx="162" cy="32" r="2" />
+                        <path class="divider-spark" d="M114 20v12m-6-6h12M146 30v12m-6-6h12" />
+                    </svg>
+                </div>
+                <!-- Fin Ramas divisoras -->
+
+
+                <!-- SECCIÓN PARAMETRIZABLE: detalles del evento, lugar, fecha, hora y ubicación -->
+                <section class="section event-details-section" data-section="event">
+                    <div class="final-names">
+                        Alex Ejemplo
+                    </div>
+
+                    <p>
+                        Será una alegría compartir este momento contigo.
+                    </p>
+
+                    <p class="event-intro">
+                        Acompáñame a celebrar mi cumpleaños.
+                    </p>
+
+                    <div class="event-large-list">
+                        <div class="event-large-card">
+                            <div class="event-large-icon" aria-hidden="true">
+                                <svg viewBox="0 0 48 48"><rect x="7" y="11" width="34" height="30" rx="3"/><path d="M15 7v9M33 7v9M7 20h34M15 27h5M26 27h7M15 34h5"/></svg>
+                            </div>
+                            <div class="event-large-content">
+                                <p class="event-label">Fecha</p>
+                                <h3>24 Agosto 2027</h3>
+                            </div>
+                        </div>
+
+                        <div class="event-large-card">
+                            <div class="event-large-icon" aria-hidden="true">
+                                <svg viewBox="0 0 48 48"><path d="M8 41V20l16-9 16 9v21M5 41h38M20 41V29h8v12M24 4v10M20 8h8M15 24h4M29 24h4"/></svg>
+                            </div>
+                            <div class="event-large-content">
+                                <p class="event-label">Lugar de la celebración</p>
+                                <p class="event-time"><strong>Hora:</strong> 16:00</p>
+                                <h3>Salón de eventos de ejemplo</h3>
+                            </div>
+                        </div>
+
+                        <div class="event-large-card">
+                            <div class="event-large-icon" aria-hidden="true">
+                                <svg viewBox="0 0 48 48"><path d="M38 20c0 10-14 23-14 23S10 30 10 20a14 14 0 1 1 28 0Z"/><circle cx="24" cy="20" r="4"/></svg>
+                            </div>
+                            <div class="event-large-content">
+                                <p class="event-label">Lugar adicional</p>
+                                <p class="event-time"></p>
+                                <h3></h3>
+                                <p class="event-address"></p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="actions button-location">
+                        <button class="button button-secondary" id="openMapModal" type="button">
+                            Ver ubicación
+                        </button>
+                    </div>
+
+                    <a class="button button-secondary calendar-link" id="calendarLink" data-section="event" href="#" target="_blank" rel="noopener">Agregar fecha al calendario</a>
+
+                </section>
+
+                    <!-- Separador decorativo -->
+
+                    <div class="section-divider" aria-hidden="true">
+                        <svg viewBox="0 0 260 60" xmlns="http://www.w3.org/2000/svg">
+                            <path class="divider-line" d="M25 35 C70 20, 95 42, 130 30 C165 18, 190 42, 235 35" />
+
+                            <circle class="divider-dot" cx="130" cy="30" r="4" />
+
+                            <circle class="divider-dot" cx="98" cy="28" r="2" />
+                            <circle class="divider-dot" cx="162" cy="32" r="2" />
+                            <path class="divider-spark" d="M114 20v12m-6-6h12M146 30v12m-6-6h12" />
+                        </svg>
+                    </div>
+                    <!-- Fin Ramas divisoras -->
+
+                    <!-- SECCIÓN PARAMETRIZABLE: contador regresivo -->
+                    <section class="section countdown-section" data-section="countdown">
+                        <h2 id="countdownTitle">¡Se acerca la celebración!</h2>
+                        <p id="countdownMessage">Ya falta poco para celebrar juntos.</p>
+                        <div class="countdown" id="countdown">
+                            <div><strong id="days">00</strong><span>Días</span></div>
+                            <div><strong id="hours">00</strong><span>Horas</span></div>
+                            <div><strong id="minutes">00</strong><span>Min</span></div>
+                            <div><strong id="seconds">00</strong><span>Seg</span></div>
+                        </div>
+                    </section>
+
+                    <section class="section celebration-section" data-section="celebration" hidden>
+                        <h2 id="celebrationTitle">Prepárate para celebrar</h2>
+                        <div class="celebration-grid" id="celebrationItems"></div>
+                    </section>
+
+                    <section class="section agenda-section" data-section="agenda" hidden>
+                        <h2 id="agendaTitle">Agenda</h2>
+                        <ol class="agenda-list" id="agendaItems"></ol>
+                    </section>
+
+                    <section class="section gallery-section" data-section="gallery">
+                        <h2 id="galleryTitle">Momentos para recordar</h2>
+                        <div class="gallery-grid" id="galleryGrid"></div>
+                    </section>
+
+                    <!-- SECCIÓN PARAMETRIZABLE: código de vestimenta -->
+                    <section class="section" data-section="dressCode">
+                        <h2 id="dressCodeTitle">Código de vestimenta</h2>
+                        <p class="dress-note" id="dressCodeDescription"></p>
+                        <ul class="dress-colors" id="dressColors"></ul>
+                    </section>
+
+                    <!-- SECCIÓN PARAMETRIZABLE: regalos y datos bancarios -->
+
+                    <section class="section gift-section" data-section="gifts">
+                        <div class="gift-illustration" aria-hidden="true">
+                            <svg viewBox="0 0 112 84"><path d="M15 36h82v42H15zM10 25h92v13H10zM20 38v40M92 38v40M56 25v53"/><path d="M56 25c-22 0-34-2-34-12 0-8 13-10 34 12Zm0 0c22 0 34-2 34-12 0-8-13-10-34 12Z"/><path class="gift-sprig" d="M56 25C55 16 57 8 63 3M59 13c7-1 11-5 13-9M56 19c-7-4-10-8-11-13"/></svg>
+                        </div>
+                        <h2 class="gift-heading" id="giftsTitle">Regalos</h2>
+
+                        <p id="giftsMessage"></p>
+                        <div class="gift-methods" id="giftMethods"></div>
+
+                        <details class="bank-disclosure">
+                            <summary class="button button-secondary">Ver datos bancarios</summary>
+                            <div class="bank-details gift-bank-details">
+                                <div class="bank-row bank-row-primary" data-bank-row><strong>Banco</strong><span data-gift-value="bank"></span></div>
+                                <div class="bank-row"><strong>Titular</strong><span data-gift-value="accountHolder"></span></div>
+                                <div class="bank-row" data-account-row><strong>Cuenta</strong><span data-gift-value="account"></span></div>
+                            </div>
+                            <div class="bank-actions">
+                                <button class="copy-account" type="button" hidden>Copiar cuenta</button>
+                                <span class="copy-feedback" role="status" aria-live="polite"></span>
+                            </div>
+                        </details>
+                    </section>
+
+                    <!-- SECCIÓN PARAMETRIZABLE: confirmación de asistencia y enlace de WhatsApp -->
+                    <section class="section" data-section="rsvp">
+                        <h2 id="rsvpTitle">Confirma tu asistencia</h2>
+                        <p id="rsvpMessage">Confirma tu asistencia y acompáñame en esta celebración.</p>
+
+                        <div class="actions">
+                            <a class="button button-primary" id="whatsappLink" href="#" target="_blank" rel="noopener">
+							Confirmar por WhatsApp
+							</a>
+                        </div>
+                        <p class="rsvp-demo-notice" id="rsvpDemoNotice" role="status" aria-live="polite" hidden></p>
+                    </section>
+
+                    <!-- SECCIÓN PARAMETRIZABLE: mensaje final de despedida -->
+                    <section class="section final-message" data-section="closing">
+                        <div class="final-names">
+                            Alex Ejemplo
+                        </div>
+                        <p class="closing-copy">
+                            Gracias por ser parte de este día. ¡Prepárate para celebrar!
+                        </p>
+                        <p class="final-highlight">¡Te esperamos!</p>
+                    </section>
+
+                    <!-- SECCIÓN PARAMETRIZABLE: imagen final de cierre -->
+                    <section class="section photo-section" data-section="closingImage">
+                        <div class="photo-card">
+                            <img alt="Imagen final de la celebración" width="1100" height="820" loading="lazy" decoding="async" />
+                            <div class="photo-message">
+                                <h2 id="closingTitle">Gracias por acompañarme</h2>
+                            </div>
+                        </div>
+                    </section>
+
+                    <footer class="footer">
+						<!-- MARCA PARAMETRIZABLE DE LA PLANTILLA -->
+							<div class="template-brand">
+							<span>Invitación digital por</span>
+							<img src="assets/images/logoencanto.png" alt="Marca de la plantilla">
+						</div>
+                    </footer>
+            </section>
+        </div>
+    </main>
+
+    <dialog class="image-viewer" id="imageViewer" aria-label="Galería de fotografías">
+        <button class="image-viewer-close" id="closeImageViewer" type="button" aria-label="Cerrar fotografía"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <div class="image-viewer-content">
+                                <button class="image-viewer-arrow" id="previousImage" type="button" aria-label="Fotografía anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <figure>
+                <img id="imageViewerPhoto" alt="">
+                <figcaption id="imageViewerCaption"></figcaption>
+            </figure>
+                                <button class="image-viewer-arrow" id="nextImage" type="button" aria-label="Fotografía siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+    </dialog>
+
+    <!-- POPUP PARAMETRIZABLE: ubicación en Google Maps -->
+    <div class="map-modal" id="mapModal" role="dialog" aria-modal="true" aria-label="Ubicación del evento" aria-hidden="true">
+        <div class="map-modal-content">
+            <button class="map-modal-close" id="closeMapModal" type="button" aria-label="Cerrar mapa">
+                ×
+            </button>
+            <div class="map-frame-wrapper">
+                <iframe id="mapIframe" title="Mapa de la ubicación del evento" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <a class="button button-primary map-open-link" id="openGoogleMaps" href="#" target="_blank" rel="noopener">
+          Abrir en Google Maps
+        </a>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/gifts.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/maps.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/whatsapp.js"></script>
+    <script src="js/calendar.js"></script>
+</body>
+
+</html>
+
