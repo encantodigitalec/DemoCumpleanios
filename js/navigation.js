@@ -1,56 +1,54 @@
 (function () {
-  const openingScreen = document.getElementById('openingScreen');
-  const openButton = document.getElementById('openInvitation');
+  const opening = document.getElementById('openingScreen');
+  const button = document.getElementById('openInvitation');
   const invitation = document.getElementById('invitationWrapper');
   const content = document.querySelector('.content');
-  if (!openingScreen || !openButton || !invitation) return;
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  function resetScroll() {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    if (content) content.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  const motion = window.BirthdayMotion;
+  if (!opening || !button || !invitation) {
+    motion?.start();
+    return;
   }
-  let isOpening = false;
-  const scrollCue = document.querySelector('.scroll-cue');
-  function observeSections() {
-    const targets = document.querySelectorAll('.content > .quote, .content > .section, .content > .section-divider');
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      targets.forEach((target) => target.classList.add('is-visible'));
+
+  function resetScroll() {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    content?.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+
+  function showInvitation() {
+    resetScroll();
+    opening.classList.add('hide');
+    opening.inert = true;
+    invitation.classList.replace('awaiting-opening', 'show');
+    invitation.inert = false;
+    invitation.removeAttribute('aria-hidden');
+    motion?.start();
+    invitation.querySelector('.hero h1')?.focus({ preventScroll: true });
+  }
+
+  button.addEventListener('click', () => {
+    if (button.disabled) return;
+    button.disabled = true;
+    window.BirthdayMusic?.play();
+    const duration = motion?.openingDuration() ?? (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 790);
+    if (duration === 0) {
+      opening.hidden = true;
+      showInvitation();
       return;
     }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { root: content, threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
-    targets.forEach((target) => {
-      if (!target.hidden) observer.observe(target);
-    });
-  }
-  window.addEventListener('load', resetScroll);
-  window.addEventListener('pageshow', resetScroll);
-  openButton.addEventListener('click', () => {
-    if (isOpening) return;
-    isOpening = true;
-    openButton.disabled = true;
-    resetScroll();
-    if (window.BirthdayMusic) window.BirthdayMusic.play();
-    openingScreen.classList.add('open-envelope');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.setTimeout(() => {
-      resetScroll();
-      openingScreen.classList.add('hide');
-      invitation.classList.add('show');
-      invitation.inert = false;
-      invitation.setAttribute('aria-hidden', 'false');
-      document.querySelector('.hero h1')?.focus({ preventScroll: true });
-      observeSections();
-    }, reducedMotion ? 100 : 790);
+    opening.classList.add('open-envelope');
+    window.setTimeout(showInvitation, duration);
   });
+
+  const scrollCue = content?.querySelector('.scroll-cue');
   content?.addEventListener('scroll', () => {
-    const hasScrolled = content.scrollTop > 48;
-    scrollCue?.classList.toggle('is-hidden', hasScrolled);
+    scrollCue?.classList.toggle('is-hidden', content.scrollTop > 48);
   }, { passive: true });
+
+  invitation.inert = true;
+  invitation.setAttribute('aria-hidden', 'true');
+  invitation.classList.add('awaiting-opening');
+  opening.hidden = false;
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted && invitation.inert) resetScroll();
+  });
 })();

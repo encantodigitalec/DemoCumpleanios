@@ -1,19 +1,4 @@
 (function () {
-  const photos = document.querySelectorAll('.photo-section');
-  if (photos.length && !('IntersectionObserver' in window)) {
-    photos.forEach((photo) => photo.classList.add('show'));
-  } else if (photos.length) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    photos.forEach((photo) => observer.observe(photo));
-  }
-
   const viewer = document.getElementById('imageViewer');
   const viewerPhoto = document.getElementById('imageViewerPhoto');
   const caption = document.getElementById('imageViewerCaption');
@@ -21,7 +6,7 @@
   const previousButton = document.getElementById('previousImage');
   const nextButton = document.getElementById('nextImage');
   const images = [...document.querySelectorAll('.photo-card img')]
-    .filter((image) => !image.hidden && !image.closest('.photo-card')?.hidden && image.getAttribute('src'));
+    .filter((image) => !image.closest('[hidden]') && image.getAttribute('src'));
   if (!viewer || !viewerPhoto || !caption || !images.length) return;
 
   let activeIndex = 0;

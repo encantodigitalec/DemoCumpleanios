@@ -1,0 +1,130 @@
+.opening-screen[data-motion="off"],
+.opening-screen[data-motion="off"] * { animation: none !important; transition: none !important; }
+
+.opening-screen .envelope-letter,
+.opening-screen .envelope-flap { transition-duration: calc(.68s * var(--motion-time, 1)); }
+.calendar-page { fill: var(--color-fondo); }
+.pin-shadow { opacity: .6; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="pending"]:not(:focus-within) { opacity: 0; }
+  :is(.content > .section, .content > .quote, .content > .section-divider, .agenda-item)[data-reveal="entered"] {
+    animation: invitation-enter calc(.62s * var(--motion-time, 1)) ease-out;
+  }
+
+  .hero[data-reveal="entered"] :is(.small-title, h1, .celebrant-age, .event-title, .hero-celebration-icon, .date-card, .scroll-cue:not(.is-hidden)) {
+    animation: invitation-enter calc(.67s * var(--motion-time, 1)) cubic-bezier(.2,.7,.25,1) backwards;
+    animation-delay: calc(var(--hero-delay, .16s) * var(--motion-time, 1));
+  }
+  .hero h1 { --hero-delay: .36s; }
+  .hero .celebrant-age, .hero .event-title { --hero-delay: .48s; }
+  .hero .hero-celebration-icon { --hero-delay: .59s; }
+  .hero .date-card { --hero-delay: .7s; }
+  .hero .scroll-cue { --hero-delay: .88s; }
+  .hero[data-reveal="entered"] .scroll-cue:focus-visible { animation: none; }
+
+  .hero[data-reveal="entered"]:not([data-photo-effect="none"]) .hero-image,
+  [data-photo-effect]:not([data-photo-effect="none"]) .gallery-card[data-reveal="entered"] img,
+  [data-section="closingImage"][data-reveal="entered"]:not([data-photo-effect="none"]) img {
+    animation: photo-zoom calc(1.12s * var(--motion-time, 1)) cubic-bezier(.2,.65,.25,1);
+  }
+  [data-photo-effect="reveal"] .gallery-card[data-reveal="entered"] img,
+  [data-section="closingImage"][data-photo-effect="reveal"][data-reveal="entered"] img { animation-name: photo-reveal; }
+
+  .agenda-item[data-reveal="entered"]:not(:last-child)::after {
+    animation: agenda-line calc(.6s * var(--motion-time, 1)) ease-out calc(.12s * var(--motion-time, 1)) backwards;
+  }
+
+  [data-loop-started] .birthday-icon g,
+  [data-loop-started] .pin-shadow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-duration: calc(5s * var(--motion-time, 1));
+    animation-delay: var(--loop-delay, .3s);
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+    animation-play-state: paused;
+  }
+  :root:not(.motion-paused) [data-loop-started][data-in-view] :is(.birthday-icon g, .pin-shadow) {
+    animation-play-state: running;
+  }
+
+  .birthday-icon .cake-flame,
+  .birthday-icon .clock-hand { transform-origin: center bottom; }
+  .birthday-icon .calendar-page,
+  .birthday-icon .rsvp-flap { transform-origin: center top; }
+  [data-loop-started] .cake-flame { animation-name: flicker; }
+  [data-loop-started] .cake-flame + .cake-flame { animation-delay: calc(var(--loop-delay) + .18s); }
+  [data-loop-started] .calendar-page { animation-name: lift-page; }
+  [data-loop-started] .clock-hand { animation-name: turn-hand; }
+  [data-loop-started] .location-pin { animation-name: lift-pin; }
+  [data-loop-started] .pin-shadow { animation-name: shrink-shadow; }
+  [data-loop-started] .camera-lens { animation-name: open-lens; }
+  [data-loop-started] .music-note { animation-name: float-notes; }
+  [data-loop-started] .gift-lid { animation-name: lift-lid; }
+  [data-loop-started] .rsvp-flap { animation-name: lift-flap; }
+  [data-loop-started] .party-confetti { animation-name: scatter-confetti; }
+  [data-loop-started] .dinner-fork { animation-name: lift-fork; }
+}
+
+@keyframes invitation-enter {
+  from { opacity: 0; transform: translateY(var(--enter-distance, 18px)); }
+  to { transform: none; }
+}
+@keyframes photo-zoom {
+  from { transform: scale(1.065); }
+  to { transform: none; }
+}
+@keyframes photo-reveal {
+  from { opacity: .35; transform: translateY(2%) scale(1.055); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes agenda-line {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes flicker {
+  8%, 24% { transform: rotate(-16deg) scale(.86, 1.1); }
+  15%, 34% { transform: rotate(15deg) scale(1.08, .88); }
+  44%, 100% { transform: none; }
+}
+@keyframes lift-page {
+  18%, 27% { transform: translateY(-5px) skewX(-7deg) scaleY(.66); }
+  45%, 100% { transform: none; }
+}
+@keyframes turn-hand {
+  20%, 27% { transform: rotate(100deg); }
+  45%, 100% { transform: none; }
+}
+@keyframes lift-pin {
+  18%, 26% { transform: translateY(-12px); }
+  43%, 100% { transform: none; }
+}
+@keyframes shrink-shadow {
+  18%, 26% { opacity: .3; transform: scaleX(.55); }
+  43%, 100% { opacity: .6; transform: none; }
+}
+@keyframes open-lens {
+  17%, 26% { transform: rotate(65deg) scale(.55); }
+  43%, 100% { transform: none; }
+}
+@keyframes float-notes {
+  18%, 25% { transform: translateY(-10px) rotate(-6deg); }
+  44%, 100% { transform: none; }
+}
+@keyframes lift-lid {
+  18%, 27% { transform: translateY(-11px) rotate(-7deg); }
+  45%, 100% { transform: none; }
+}
+@keyframes lift-flap {
+  20%, 28% { transform: scaleY(-.55); }
+  44%, 100% { transform: none; }
+}
+@keyframes scatter-confetti {
+  17%, 26% { transform: translate(4px, -8px) rotate(7deg) scale(1.12); }
+  43%, 100% { transform: none; }
+}
+@keyframes lift-fork {
+  17%, 26% { transform: translateY(-9px) rotate(-9deg); }
+  43%, 100% { transform: none; }
+}

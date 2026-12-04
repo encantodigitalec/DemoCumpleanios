@@ -7,32 +7,26 @@
   const mapsLink = document.getElementById('openGoogleMaps');
   const validCoordinates = Number.isFinite(config.latitude) && Number.isFinite(config.longitude);
   const addressText = typeof config.addressText === 'string' ? config.addressText.trim() : '';
-  if (!mapsLink) {
-    if (openButton) openButton.hidden = true;
-    return;
-  }
-  if (config.mapsUrl) mapsLink.href = config.mapsUrl;
-  if (!validCoordinates && !addressText) {
-    if (openButton && config.mapsUrl) openButton.addEventListener('click', () => window.open(config.mapsUrl, '_blank', 'noopener,noreferrer'));
-    else if (openButton) openButton.hidden = true;
-    return;
-  }
-  if (!modal || !iframe) {
-    if (openButton) openButton.hidden = true;
-    return;
-  }
+  const query = validCoordinates ? `${config.latitude},${config.longitude}` : addressText;
+  const mapsUrl = config.mapsUrl || (query ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}` : '');
+  if (!openButton || !mapsUrl) return;
+  openButton.href = mapsUrl;
+  if (mapsLink) mapsLink.href = mapsUrl;
+  if (!query || !modal || !iframe) return;
+  openButton.setAttribute('aria-haspopup', 'dialog');
   let previousFocus;
-  function show() {
+  function show(event) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     previousFocus = document.activeElement;
-    const query = validCoordinates ? `${config.latitude},${config.longitude}` : addressText;
     iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=${config.zoom}&output=embed`;
-    mapsLink.href = config.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
     modal.classList.add('show');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     closeButton?.focus();
   }
   function hide() {
+    if (!modal.classList.contains('show')) return;
     const focusTarget = previousFocus && previousFocus !== document.body ? previousFocus : openButton;
     closeButton?.blur();
     modal.classList.remove('show');
@@ -40,7 +34,7 @@
     focusTarget?.focus();
     modal.setAttribute('aria-hidden', 'true');
   }
-  if (openButton) openButton.addEventListener('click', show);
+  openButton.addEventListener('click', show);
   if (closeButton) closeButton.addEventListener('click', hide);
   modal.addEventListener('click', (event) => { if (event.target === modal) hide(); });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') hide(); });

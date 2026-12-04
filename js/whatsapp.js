@@ -3,10 +3,11 @@
   if (!link) return;
   const birthday = window.BIRTHDAY || {};
   const labels = birthday.labels || {};
-  const phone = String(birthday.rsvp?.whatsappPhone || '').replace(/\D/g, '');
+  const phone = birthday.rsvp?.phone || String(birthday.rsvp?.whatsappPhone || '').replace(/\D/g, '');
   const demoNotice = document.getElementById('rsvpDemoNotice');
   if (birthday.rsvp?.demoMode) {
     const message = birthday.rsvp?.message || `Hola, confirmo mi asistencia al cumpleaños de ${birthday.celebrant?.name || 'Nombre'}. Mi nombre es:`;
+    link.hidden = false;
     link.href = '#';
     link.textContent = labels.whatsapp || 'Ver confirmación de ejemplo';
     if (demoNotice) {
@@ -27,6 +28,7 @@
   }
   const name = birthday.celebrant?.name || 'Nombre';
   const message = birthday.rsvp?.message || `Hola, confirmo mi asistencia al cumpleaños de ${name}. Mi nombre es:`;
+  link.hidden = false;
   link.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
   link.textContent = labels.whatsapp || 'Confirmar por WhatsApp';
 })();

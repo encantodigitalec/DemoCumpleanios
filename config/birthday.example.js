@@ -28,6 +28,7 @@ window.BIRTHDAY_CONFIG = {
     map: { latitude: null, longitude: null, zoom: 15, mapsUrl: '', addressText: '' },
     media: { hero: '', heroAlt: '', heroPosition: 'center center', gallery: [], closing: '', music: '', brand: 'assets/images/logoencanto.png' },
     theme: { mode: 'modern', primary: '#16756F', secondary: '#F2D47C', background: '#F7F5F2', surface: '#FFFFFF', text: '#292929', textSecondary: '#6F6B67', buttonText: '#FFFFFF', decoration: 'confetti', fontHeading: 'DM Sans', fontBody: 'DM Sans', radiusStyle: 'soft' },
+    motion: { enabled: true, intensity: 'cinematic', speed: 1, iconLoops: true, photoEffect: 'reveal', sectionOverrides: {} },
     sections: { message: true, event: true, countdown: true, celebration: false, agenda: false, gallery: true, dressCode: false, gifts: false, bank: false, rsvp: true, closing: true, closingImage: true },
     dressCode: { title: '', description: '', reservedColors: [] },
     gifts: { message: '', methods: [], bank: null },

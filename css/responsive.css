@@ -57,7 +57,7 @@
         		        font-size: 1.35rem;
         		      }
 
-        		      .countdown span {
+		      .countdown > div > span {
         		        font-size: 0.48rem;
         		        letter-spacing: 0.08em;
         		      }
@@ -226,7 +226,7 @@
 }
 
 @media (max-width: 360px) {
-  .countdown span {
+  .countdown > div > span {
     font-size: 0.8125rem;
     letter-spacing: 0.06em;
   }

@@ -182,7 +182,8 @@
   resolved.event.agenda = Array.isArray(resolved.event.agenda) ? resolved.event.agenda.slice(0, 12).filter(isObject).map((item) => ({
     time: typeof item.time === 'string' ? item.time.slice(0, 30) : '',
     title: typeof item.title === 'string' ? item.title.slice(0, 100) : '',
-    description: typeof item.description === 'string' ? item.description.slice(0, 240) : ''
+    description: typeof item.description === 'string' ? item.description.slice(0, 240) : '',
+    icon: typeof item.icon === 'string' ? item.icon.slice(0, 24) : ''
   })) : [];
   resolved.map.latitude = Number.isFinite(resolved.map.latitude) && Math.abs(resolved.map.latitude) <= 90 ? resolved.map.latitude : null;
   resolved.map.longitude = Number.isFinite(resolved.map.longitude) && Math.abs(resolved.map.longitude) <= 180 ? resolved.map.longitude : null;

@@ -603,7 +603,7 @@
         		      margin-bottom: 7px;
         		    }
         		
-        		    .countdown span {
+		    .countdown > div > span {
         		      display: block;
         		      font-size: 0.54rem;
         		      line-height: 1;
@@ -808,10 +808,6 @@
         		        margin: -6px auto 18px;
         		        object-fit: contain;
         		
-        		        /* Verde salvia más suave */
-        		        filter: brightness(0) saturate(100%) invert(58%) sepia(12%) saturate(690%) hue-rotate(72deg) brightness(92%) contrast(84%);
-        		
-        		        opacity: 0.9;
         		        }
         		
         		        .event-details-section h2,
@@ -1245,55 +1241,6 @@
         		
         		    
 
-					.hero-celebration-icon {
-  animation: floatRing 3s ease-in-out infinite;
-  transform-origin: center;
-}
-
-/* Animación */
-@keyframes floatRing {
-  0% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(5deg);
-  }
-  100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-}
-
-h1 {
-  animation: zoomIn 8.6s ease-out both;
-}
-
-@keyframes zoomIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.85);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.date-card {
-  animation: cardFloat 4s ease-in-out infinite;
-}
-
-@keyframes cardFloat {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
-
 .photo-section {
     position: relative;
 	border-radius: 10px !important;
@@ -1312,59 +1259,6 @@ h1 {
             rgba(255,255,255,0) 85%,
             rgba(255,255,255,1) 100%);
 }
-.photo-section img {
-    transition: transform .6s ease;
-}
-
-.photo-section:hover img {
-    transform: scale(1.03);
-}
-.photo-section {
-    opacity: 0;
-    transform: translateY(30px);
-    transition:
-        opacity 1s ease,
-        transform 1s ease;
-}
-
-.photo-section.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.hero p {
-    opacity: 0;
-    animation: fadeText 8s ease forwards;
-    animation-delay: 0.8s;
-}
-
-@keyframes fadeText {
-    to {
-        opacity: 10;
-    }
-}
-
-.event-large-card {
-    animation: floatingCard 5s ease-in-out infinite;
-}
-
-@keyframes floatingCard {
-    0% {
-        transform: translateY(0);
-        box-shadow: 0 12px 26px rgba(var(--color-texto-rgb), .08);
-    }
-
-    50% {
-        transform: translateY(-6px);
-        box-shadow: 0 22px 40px rgba(var(--color-texto-rgb), .15);
-    }
-
-    100% {
-        transform: translateY(0);
-        box-shadow: 0 12px 26px rgba(var(--color-texto-rgb), .08);
-    }
-}
-
 /* Sistema visual premium: tipografía, ritmo, superficies y acciones. */
 body {
   font-family: var(--font-body, "Montserrat"), sans-serif;
@@ -1624,7 +1518,6 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
-  animation: hero-image-in 900ms ease-out both;
 }
 
 .hero .small-title,
@@ -1644,14 +1537,6 @@ body {
   backdrop-filter: blur(10px);
 }
 
-.hero .small-title {
-  animation: hero-copy-in 550ms 180ms both;
-}
-
-.hero h1 {
-  animation: hero-copy-in 650ms 260ms both;
-}
-
 .hero .ampersand {
   color: var(--color-blanco);
 }
@@ -1665,7 +1550,6 @@ body {
   stroke-width: 1.15;
   stroke-linecap: round;
   stroke-linejoin: round;
-  animation: hero-copy-in 550ms 390ms both;
 }
 
 .hero .date-card {
@@ -1675,7 +1559,6 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.55);
   background: rgba(18, 24, 19, 0.2);
   backdrop-filter: blur(10px);
-  animation: hero-copy-in 550ms 460ms both;
 }
 
 .hero .date-main {
@@ -1700,7 +1583,6 @@ body {
   text-decoration: none;
   text-transform: uppercase;
   transition: opacity 250ms ease;
-  animation: hero-copy-in 500ms 700ms both;
 }
 
 .scroll-cue span:last-child {
@@ -1840,7 +1722,7 @@ body {
   font-weight: 500;
 }
 
-.countdown span {
+.countdown > div > span {
   font-size: 0.62rem;
 }
 
@@ -1894,22 +1776,7 @@ body {
   font-size: clamp(2.5rem, 10vw, 3.5rem);
 }
 
-/* Fase 04: reveals reutilizables, feedback táctil y foco visible. */
-.content > .quote,
-.content > .section,
-.content > .section-divider {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 550ms ease, transform 550ms ease;
-}
-
-.content > .quote.is-visible,
-.content > .section.is-visible,
-.content > .section-divider.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
+/* Feedback táctil y foco visible. */
 .button:active,
 .music-button:active,
 .image-viewer-close:active,
@@ -1933,16 +1800,6 @@ body {
   outline-offset: 3px;
 }
 
-@keyframes hero-copy-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes hero-image-in {
-  from { opacity: 0.65; transform: scale(1.025); }
-  to { opacity: 1; transform: scale(1); }
-}
-
 
 
 
@@ -1958,11 +1815,6 @@ body {
     transition-duration: 0.01ms !important;
   }
 
-  .photo-section,
-  .photo-section.show {
-    opacity: 1 !important;
-    transform: none !important;
-  }
 }
 
 /* Fase 05 — lenguaje editorial, ilustración lineal y controles refinados. */
@@ -2012,7 +1864,7 @@ body {
 
 .opening-help,
 .date-row,
-.countdown span,
+.countdown > div > span,
 .calendar-link,
 .button,
 .music-button {
@@ -2053,17 +1905,6 @@ body {
 
 .event-large-icon {
   color: var(--color-principal);
-}
-
-.event-large-icon svg {
-  display: block;
-  width: 30px;
-  height: 30px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.45;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .dress-icons {

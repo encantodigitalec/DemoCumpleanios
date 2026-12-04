@@ -38,7 +38,6 @@
   set('.initials', initials);
   set('#sealMonogram', initials);
 
-  set('.badge', copy.eventTitle || 'Celebremos juntos');
   set('.small-title', copy.invitationTitle || 'Invitación de cumpleaños');
   set('.hero h1, .final-names', name);
   set('#eventTitle', copy.eventTitle || 'Celebremos juntos');
@@ -52,17 +51,13 @@
   const dateCard = document.querySelector('.date-card');
   if (dateCard) dateCard.hidden = !event.display;
   const heroImage = document.querySelector('.hero-image');
-  if (heroImage) {
-    if (media.hero) {
-      heroImage.src = media.hero;
-      heroImage.alt = media.heroAlt || `Ilustración de ${name} en su cumpleaños`;
-      heroImage.style.objectPosition = media.heroPosition || 'center center';
-      heroImage.addEventListener('error', () => { heroImage.closest('.hero-visual').hidden = true; }, { once: true });
-    } else heroImage.closest('.hero-visual').hidden = true;
+  if (heroImage && media.hero) {
+    heroImage.alt = media.heroAlt || `Ilustración de ${name} en su cumpleaños`;
+    heroImage.style.objectPosition = media.heroPosition || 'center center';
+    heroImage.addEventListener('error', () => { heroImage.closest('.hero-visual').hidden = true; }, { once: true });
+    heroImage.src = media.hero;
   }
 
-  const badge = document.querySelector('.hero .badge');
-  if (badge) badge.hidden = !copy.eventTitle;
   set('.quote', copy.invitationMessage ? `“${copy.invitationMessage}”` : '');
   set('.message-title', copy.messageTitle);
   set('.message-copy', copy.message);
@@ -133,19 +128,16 @@
   const celebrationItems = byId('celebrationItems');
   const celebrationSection = document.querySelector('[data-section="celebration"]');
   if (celebrationItems && Array.isArray(copy.celebration)) {
-    copy.celebration.slice(0, 3).forEach((item, index) => {
+    copy.celebration.slice(0, 3).forEach((item) => {
       const card = document.createElement('article');
       card.className = 'celebration-card';
-      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      icon.setAttribute('viewBox', '0 0 48 48');
-      icon.setAttribute('aria-hidden', 'true');
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', ['M24 5v9m0 20v9M5 24h9m20 0h9M11 11l6 6m14 14 6 6m0-26-6 6M17 31l-6 6', 'M8 15h32v25H8zM5 11h38v7H5zM24 11v29M24 11c-10 0-15-1-15-5s7-4 15 5Zm0 0c10 0 15-1 15-5s-7-4-15 5Z', 'M8 20h32M12 20v21h24V20M24 20v21M7 13h34v7H7zM24 13c-8 0-12-1-12-5s6-3 12 5Zm0 0c8 0 12-1 12-5s-6-3-12 5Z'][index] || 'M24 5v9m0 20v9M5 24h9m20 0h9M11 11l6 6m14 14 6 6m0-26-6 6M17 31l-6 6');
-      icon.append(path);
       const title = document.createElement('h3');
       title.textContent = item.title || '';
       const description = document.createElement('p');
       description.textContent = item.text || '';
+      const icon = document.createElement('div');
+      icon.className = 'celebration-icon';
+      window.BirthdayIllustrations?.forActivity(icon, item);
       card.append(icon, title, description);
       celebrationItems.append(card);
     });
@@ -157,15 +149,29 @@
   if (agendaItems) (event.agenda || []).slice(0, 12).forEach((item) => {
     const row = document.createElement('li');
     row.className = 'agenda-item';
-    const time = document.createElement('time');
-    time.textContent = item.time || '';
+    const marker = document.createElement('span');
+    marker.className = 'agenda-marker';
+    marker.setAttribute('aria-hidden', 'true');
+    window.BirthdayIllustrations?.forActivity(marker, item);
     const details = document.createElement('div');
+    details.className = 'agenda-activity';
+    if (item.time) {
+      const clockTime = normalizeTime(item.time);
+      const time = document.createElement(/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(clockTime) ? 'time' : 'span');
+      time.className = 'agenda-time';
+      if (time.tagName === 'TIME') time.dateTime = clockTime;
+      time.textContent = item.time;
+      details.append(time);
+    }
     const title = document.createElement('h3');
     title.textContent = item.title || '';
-    const description = document.createElement('p');
-    description.textContent = item.description || '';
-    details.append(title, description);
-    row.append(time, details);
+    details.append(title);
+    if (item.description) {
+      const description = document.createElement('p');
+      description.textContent = item.description;
+      details.append(description);
+    }
+    row.append(marker, details);
     agendaItems.append(row);
   });
   if (agendaSection) agendaSection.hidden = !(event.agenda || []).length;
@@ -217,12 +223,11 @@
 
   const closingImageSection = document.querySelector('[data-section="closingImage"]');
   const closingImage = closingImageSection?.querySelector('img');
-  if (closingImage) {
-    if (media.closing) {
-      closingImage.src = media.closing;
-      closingImage.alt = media.closingAlt || `Cierre de la invitación de ${name}`;
-      closingImage.addEventListener('error', () => { closingImageSection.hidden = true; }, { once: true });
-    } else closingImageSection.hidden = true;
+  if (closingImage && media.closing) {
+    closingImage.alt = media.closingAlt || `Cierre de la invitación de ${name}`;
+    closingImage.addEventListener('error', () => { closingImageSection.hidden = true; }, { once: true });
+    closingImage.src = media.closing;
+    closingImageSection.hidden = false;
   }
   const brand = document.querySelector('.template-brand img');
   if (brand && media.brand) {
@@ -236,11 +241,6 @@
   if (audio && audioSource && media.music) {
     audioSource.src = media.music;
     audioSource.type = media.music.toLowerCase().endsWith('.wav') ? 'audio/wav' : 'audio/mpeg';
-  }
-  else if (audio && audioSource) {
-    audioSource.removeAttribute('src');
-    audio.load();
-    if (musicButton) musicButton.hidden = true;
   }
   if (musicButton) musicButton.setAttribute('aria-label', labels.musicPlay || 'Reproducir música');
 

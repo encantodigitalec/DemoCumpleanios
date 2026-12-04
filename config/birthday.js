@@ -25,7 +25,7 @@ window.BIRTHDAY_CONFIG = {
       countdownFinishedTitle: 'La celebración terminó',
       celebrationTitle: 'Prepárate para celebrar',
       celebration: [],
-      agendaTitle: 'Agenda',
+      agendaTitle: 'Agenda de la celebración',
       closingTitle: 'Gracias por acompañarme',
       closing: 'Gracias por ser parte de este día. ¡Prepárate para celebrar!',
       finalHighlight: '¡Nos vemos en la fiesta!',
@@ -42,12 +42,18 @@ window.BIRTHDAY_CONFIG = {
       display: '24 de julio de 2027',
       shortDisplay: '24 jul 2027',
       locations: [{ label: 'Celebración', name: 'Un lugar especial', time: '16:00', address: 'Quito, Ecuador' }],
-      agenda: []
+      agenda: [
+        { time: '16:00', title: 'Bienvenida', description: 'Nos encontramos en la terraza para empezar la celebración.', icon: 'confetti' },
+        { time: '16:30', title: 'Fotos con Alex', description: 'Guardamos un recuerdo de la tarde juntos.', icon: 'camera' },
+        { time: '17:30', title: 'Pastel y velas', description: 'Cantamos cumpleaños feliz y compartimos el pastel.', icon: 'cake' },
+        { time: '18:00', title: 'Música y baile', description: 'Seguimos la fiesta en la pista de baile.', icon: 'music' }
+      ]
     },
     map: { latitude: null, longitude: null, zoom: 15, mapsUrl: '', addressText: '' },
     media: { hero: 'assets/images/demos/neutro/hero-cover.jpg', heroAlt: 'Pastel de cumpleaños elegante en tonos crema con velas encendidas', heroPosition: 'center center', gallery: [{ src: 'assets/images/demos/neutro/gallery-01.webp', alt: 'Grupo de amistades celebra un cumpleaños' }, { src: 'assets/images/demos/neutro/gallery-02.webp', alt: 'Mesa elegante con torta y postres de cumpleaños' }], closing: 'assets/images/demos/neutro/gallery-02.webp', closingAlt: 'Mesa elegante con torta y postres de cumpleaños', music: 'assets/audio/cancion.mp3', musicVolume: 0.35, musicLoop: true, brand: 'assets/images/logoencanto.png' },
     theme: { mode: 'modern', primary: '#16756F', secondary: '#F2D47C', background: '#F7F5F2', surface: '#FFFFFF', text: '#292929', textSecondary: '#6F6B67', buttonText: '#FFFFFF', decoration: 'confetti', fontHeading: 'DM Sans', fontBody: 'DM Sans', radiusStyle: 'soft' },
-    sections: { message: true, event: true, countdown: true, celebration: true, agenda: false, gallery: true, dressCode: false, gifts: false, bank: false, rsvp: true, closing: true, closingImage: true },
+    motion: { enabled: true, intensity: 'cinematic', speed: 1, iconLoops: true, photoEffect: 'reveal', sectionOverrides: {} },
+    sections: { message: true, event: true, countdown: true, celebration: true, agenda: true, gallery: true, dressCode: false, gifts: false, bank: false, rsvp: true, closing: true, closingImage: true },
     dressCode: { title: '', description: '', reservedColors: [] },
     gifts: { message: '', methods: [], bank: null },
     rsvp: { phone: '', deadline: '', message: '', demoMode: true }
@@ -64,7 +70,7 @@ window.BIRTHDAY_CONFIG = {
     mujer: {
       celebrant: { name: 'Valentina', age: 30, showAge: true },
       copy: { eventTitle: 'Una noche para celebrar', invitationMessage: 'Quiero celebrar esta nueva vuelta al sol rodeada de las personas que hacen mi vida más bonita.', messageTitle: 'Una noche especial', message: 'Me hace ilusión reunir a quienes quiero para celebrar, conversar y crear recuerdos juntas y juntos.', eventDetails: 'Ven con ganas de compartir una velada cálida y llena de alegría.' },
-      event: { start: '2027-03-20T18:30:00-05:00', weekday: 'Sábado', display: '20 de marzo de 2027', shortDisplay: '20 mar 2027', locations: [{ label: 'Celebración', name: 'Patio de los Naranjos', time: '18:30', address: 'Cuenca, Ecuador' }] },
+      event: { start: '2027-03-20T18:30:00-05:00', weekday: 'Sábado', display: '20 de marzo de 2027', shortDisplay: '20 mar 2027', locations: [{ label: 'Celebración', name: 'Patio de los Naranjos', time: '18:30', address: 'Cuenca, Ecuador' }], agenda: [] },
       theme: { mode: 'elegant', primary: '#A45449', secondary: '#EAD8C8', decoration: 'florals', fontHeading: 'Cormorant Garamond', fontBody: 'DM Sans' },
       media: { hero: 'assets/images/demos/mujer/hero-cover.jpg', heroAlt: 'Pastel rosa con flores y velas para una celebración especial', gallery: [{ src: 'assets/images/demos/mujer/gallery-01.webp', alt: 'Mujer celebra su cumpleaños con pastel y tiara' }, { src: 'assets/images/demos/mujer/gallery-02.webp', alt: 'Mujer sostiene una torta con una vela en su cumpleaños' }], closing: 'assets/images/demos/mujer/gallery-02.webp', closingAlt: 'Mujer sostiene una torta con una vela en su cumpleaños', music: 'assets/audio/cancion.mp3' },
       sections: { message: true, gallery: true, countdown: true, celebration: true, agenda: false, dressCode: true, gifts: false, bank: false, rsvp: true, closing: true },
@@ -101,7 +107,7 @@ window.BIRTHDAY_CONFIG = {
       event: { start: '2027-07-24T16:00:00-05:00', weekday: 'Sábado', display: '24 de julio de 2027', shortDisplay: '24 jul 2027', locations: [{ label: 'Celebración', name: 'Terraza Urbana', time: '16:00', address: 'Quito, Ecuador' }] },
       theme: { mode: 'modern', primary: '#16756F', secondary: '#F2D47C', decoration: 'confetti', fontHeading: 'DM Sans', fontBody: 'DM Sans' },
       media: { hero: 'assets/images/demos/neutro/hero-cover.jpg', heroAlt: 'Pastel de cumpleaños elegante en tonos crema con velas encendidas', gallery: [{ src: 'assets/images/demos/neutro/gallery-01.webp', alt: 'Grupo de amistades celebra un cumpleaños' }, { src: 'assets/images/demos/neutro/gallery-02.webp', alt: 'Mesa elegante con torta y postres de cumpleaños' }], closing: 'assets/images/demos/neutro/gallery-02.webp', closingAlt: 'Mesa elegante con torta y postres de cumpleaños', music: 'assets/audio/cancion.mp3' },
-      sections: { message: true, gallery: true, countdown: true, celebration: true, agenda: false, dressCode: false, gifts: false, bank: false, rsvp: true, closing: true }
+      sections: { message: true, gallery: true, countdown: true, celebration: true, agenda: true, dressCode: false, gifts: false, bank: false, rsvp: true, closing: true }
     }
   }
 };
